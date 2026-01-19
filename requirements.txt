@@ -1,0 +1,10 @@
+# Python Test Automation Framework - Dependencies
+
+# HTTP client for API interactions
+requests>=2.28.0
+
+# YAML configuration parsing
+PyYAML>=6.0
+
+# Type hints (for Python < 3.9)
+typing-extensions>=4.0.0

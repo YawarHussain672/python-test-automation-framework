@@ -1,0 +1,27 @@
+# API Configuration
+api:
+  base_url: "https://semantic-brandea-banao-dc049ed0.koyeb.app"
+  endpoints:
+    register: "/register"
+    login: "/login"
+    tenants: "/api/tenant"
+    virtual_services: "/api/virtualservice"
+    service_engines: "/api/serviceengine"
+  timeout: 30
+  retry_count: 3
+
+# Authentication Credentials
+# These will be used for registering and logging in
+auth:
+  username: "test_auto_user123"
+  password: "SecurePass123!"
+
+# Logging Configuration
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(levelname)s - %(name)s - %(message)s"
+
+# Parallel Execution Settings
+execution:
+  max_workers: 4
+  parallel_enabled: true

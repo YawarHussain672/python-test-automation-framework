@@ -1,0 +1,88 @@
+# Test Cases Configuration
+# Each test case defines a complete workflow with all 4 stages
+
+test_cases:
+  - name: "Disable Virtual Service Test"
+    description: "Test to disable a specific virtual service and validate the change"
+    enabled: true
+    target:
+      virtual_service_name: "backend-vs-t1r_1000-1"
+
+    stages:
+      pre_fetcher:
+        enabled: true
+        actions:
+          - fetch_tenants
+          - fetch_virtual_services
+          - fetch_service_engines
+        log_counts: true
+
+      pre_validation:
+        enabled: true
+        validations:
+          - field: "enabled"
+            expected_value: true
+            error_message: "Virtual Service must be enabled before test"
+
+      task_trigger:
+        enabled: true
+        method: "PUT"
+        payload:
+          enabled: false
+        expected_response:
+          enabled: false
+
+      post_validation:
+        enabled: true
+        validations:
+          - field: "enabled"
+            expected_value: false
+            error_message: "Virtual Service should be disabled after task"
+
+  - name: "Toggle Virtual Service Test"
+    description: "Second parallel test - toggles the VS and validates final state"
+    enabled: true
+    target:
+      virtual_service_name: "backend-vs-t1r_1000-1"
+
+    stages:
+      pre_fetcher:
+        enabled: true
+        actions:
+          - fetch_tenants
+          - fetch_virtual_services
+        log_counts: true
+
+      pre_validation:
+        # Skip pre-validation for parallel execution (state may be changed by other test)
+        enabled: false
+
+      task_trigger:
+        enabled: true
+        method: "PUT"
+        payload:
+          enabled: true
+        expected_response:
+          enabled: true
+
+      post_validation:
+        enabled: true
+        validations:
+          - field: "enabled"
+            expected_value: true
+            error_message: "Virtual Service should be enabled after task"
+
+# Mock Connection Settings
+mock_connections:
+  ssh:
+    enabled: true
+    hosts:
+      - "192.168.1.10"
+      - "192.168.1.11"
+    timeout: 10
+
+  rdp:
+    enabled: true
+    hosts:
+      - "192.168.1.20"
+    timeout: 15
